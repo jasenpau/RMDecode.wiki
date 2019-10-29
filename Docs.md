@@ -4,14 +4,12 @@ Constructs the object, does nothing else.
 RMDecode robomote();
 ```
 <br />
-<br />
 
 ###### *void* RMDecode.begin()
 Enabled IR receiving, interrupt and timer. Can be called multiple times.
 ```c
 robomote.begin();
 ```
-<br />
 <br />
 
 ###### *void* RMDecode.stop()
@@ -20,14 +18,19 @@ Stops IR receiving, interrupt and timer. Can be called multiple times. Useful if
 robomote.stop();
 ```
 <br />
-<br />
 
-###### *bool* RMDecode.decode()
-Call this in a loop to check for IR signals. IR receiver must be enabled. Returns true if a valid signal with a strategy is received and decoded.
+###### *uint8_t* RMDecode.decode(uint8_t mode)
+Call this in a loop to check for IR signals. IR receiver must be enabled. Argument is the mode number you want to receive. Returns received mode number if a valid signal with a strategy is received and decoded.
+
+Possible modes:
+ - 1 - Strategy only mode. You will only receive strategy messages with this.
+ - 2 - Event only mode. You will only receive events with this.
+ - 3 - Strategy mode. You will receive both (strategies and events) with this mode.
+
+Same numbers are returned when a message is received. 0 if no message is received.
 ```c
-robomote.decode();
+int msgType = robomote.decode(3);
 ```
-<br />
 <br />
 
 ###### *uint8_t* RMDecode.getStrategy()
@@ -36,6 +39,26 @@ Returns selected strategy. Max range from 0 to 256*, but RoboMote is not capable
 int selectedStrategy = robomote.getStrategy();
 ```
 <br />
+
+###### *uint8_t* RMDecode.getEvent()
+Returns received event number. Max range from 0 to 256. 0 means no event.
+```c
+int eventId = robomote.getEvent();
+```
+<br />
+
+###### *bool* RMDecode.isStrategy()
+Returns true if the last message was a strategy. ⚠️ NOT TESTED ⚠️
+```c
+bool strategyLoaded = robomote.isStrategy();
+```
+<br />
+
+###### *bool* RMDecode.isEvent()
+Returns true if the last message was an event. ⚠️ NOT TESTED ⚠️
+```c
+bool eventReceived = robomote.isEvent();
+```
 <br />
 
 ###### *uint8_t* RMDecode.getVarCount()
@@ -44,14 +67,12 @@ Returns variable count. Maybe useful if you want to loop through them. Max range
 int totalVariables = robomote.getVarCount();
 ```
 <br />
-<br />
 
 ###### *bool* RMDecode.getBool(uint8_t index)
 Returns bool variable at *index*.
 ```c
 bool myBool = robomote.getBool(0);
 ```
-<br />
 <br />
 
 ###### *long* RMDecode.getInt(uint8_t index)
@@ -61,7 +82,6 @@ long myBool = robomote.getInt(0);
 
 int myBool = robomote.getInt(0); // If your variable doesn't exceed int limits.
 ```
-<br />
 <br />
 
 ##### *float* RMDecode.getFloat(uint8_t index)
