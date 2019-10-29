@@ -7,13 +7,15 @@ It has 3 fields:
 3. 8 bits for inverted command.
 
 # Data messages
-RoboMote sends 5 types of messages in order:
+RoboMote sends 5 types of messages in order when sending strategy information:
 * Transmission start
 * Strategy
 * Variable header
 * Variable data
-* Event
 * Transmission end
+
+Independent data messages:
+* Event
 
 Messages themselves are encoded using NEC protocol, but don't exactly follow its data fields.
 
@@ -75,18 +77,6 @@ EXAMPLE: 0x000001A4
 // Variable decodes to 110100100 in BIN or 420 in DEC.
 ```
 
-## Event
-Contains event ID.
-```c
-Command type value: 0x4
-Data field: uint8_t
-
-EXAMPLE: 0xABC405FA
-EXAMPLE: 0xABC              4      05  FA
-// Address^^^^  Command bits^  Data^^  ^^Inverted data
-// Event ID is 5.
-```
-
 ## Transmission End
 Signals the end of a strategy and contains the number of total messages sent.
 ```c
@@ -97,4 +87,16 @@ EXAMPLE: 0xABC606F9
 EXAMPLE: 0xABC              6      06  F9
 // Address^^^^  Command bits^  Data^^  ^^Inverted data
 // Total messages sent: 6
+```
+
+## Event
+Contains event ID. Not a part of a strategy.
+```c
+Command type value: 0x4
+Data field: uint8_t
+
+EXAMPLE: 0xABC405FA
+EXAMPLE: 0xABC              4      05  FA
+// Address^^^^  Command bits^  Data^^  ^^Inverted data
+// Event ID is 5.
 ```
