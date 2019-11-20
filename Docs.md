@@ -1,7 +1,7 @@
 ##### *constructor* RMDecode()
 Constructs the object, does nothing else.
 ```c
-RMDecode robomote();
+RMDecode robomote(uint8_t pin);
 ```
 <br />
 
