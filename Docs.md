@@ -6,26 +6,26 @@ RMDecode robomote(uint8_t pin);
 <br />
 
 ###### *void* RMDecode.begin()
-Enabled IR receiving, interrupt and timer. Can be called multiple times.
+Enables IR receiving, interrupt and timer. Can be called multiple times.
 ```c
 robomote.begin();
 ```
 <br />
 
 ###### *void* RMDecode.stop()
-Stops IR receiving, interrupt and timer. Can be called multiple times. Useful if you don't want interrupts messing with your program.
+Stops IR receiving, interrupt and timer. Can be called multiple times. Useful, if you don't want interrupts messing with your program.
 ```c
 robomote.stop();
 ```
 <br />
 
 ###### *uint8_t* RMDecode.decode(uint8_t mode)
-Call this in a loop to check for IR signals. IR receiver must be enabled. Argument is the mode number you want to receive. Returns received mode number if a valid signal with a strategy is received and decoded.
+Call this in a loop to check for IR signals. IR receiver must be enabled. Argument is the mode number you want to receive. Returns received mode number, if a valid signal with a strategy is received and decoded.
 
 Possible modes:
  - 1 - Strategy only mode. You will only receive strategy messages with this.
  - 2 - Event only mode. You will only receive events with this.
- - 3 - Strategy mode. You will receive both (strategies and events) with this mode.
+ - 3 - Full mode. You will receive both (strategies and events) with this mode.
 
 Same numbers are returned when a message is received. 0 if no message is received.
 ```c
